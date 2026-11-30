@@ -15,7 +15,7 @@
     { "id": "writer-lifecycle", "editor": "writer", "path": "writer-editor-skill/7-document-lifecycle", "keywords": ["create document", "edit document", "co-edit", "document details", "delete document"], "sdkGaps": [] },
     { "id": "writer-sessions", "editor": "writer", "path": "writer-editor-skill/8-session-management", "keywords": ["session", "delete session", "document sessions"], "sdkGaps": [] },
     { "id": "sheet-merge", "editor": "sheet", "path": "sheet-editor-skill/1-merge", "keywords": ["sheet merge", "sheet template", "spreadsheet merge"], "sdkGaps": ["no Sheet merge operations in SDK 1.0.1"] },
-    { "id": "sheet-lifecycle", "editor": "sheet", "path": "sheet-editor-skill/2-spreadsheet-lifecycle", "keywords": ["create spreadsheet", "edit spreadsheet", "co-edit spreadsheet", "delete spreadsheet", "json data"], "sdkGaps": ["SheetCallbackSettings has no savetype setter (Edit with JSON)"] },
+    { "id": "sheet-lifecycle", "editor": "sheet", "path": "sheet-editor-skill/2-spreadsheet-lifecycle", "keywords": ["spreadsheet", "create spreadsheet", "edit spreadsheet", "co-edit spreadsheet", "delete spreadsheet", "json data"], "sdkGaps": ["SheetCallbackSettings has no savetype setter (Edit with JSON)"] },
     { "id": "sheet-preview-download-conversion", "editor": "sheet", "path": "sheet-editor-skill/3-preview-download-conversion", "keywords": ["spreadsheet preview", "sheet download", "sheet conversion", "xlsx", "csv"], "sdkGaps": [] },
     { "id": "sheet-sessions", "editor": "sheet", "path": "sheet-editor-skill/4-session-management", "keywords": ["sheet session"], "sdkGaps": [] },
     { "id": "show-lifecycle", "editor": "show", "path": "show-editor-skill/1-presentation-lifecycle", "keywords": ["presentation", "create presentation", "edit presentation", "delete presentation"], "sdkGaps": [] },
@@ -23,5 +23,13 @@
     { "id": "show-sessions", "editor": "show", "path": "show-editor-skill/3-session-management", "keywords": ["show session"], "sdkGaps": [] },
     { "id": "pdf-lifecycle", "editor": "pdf", "path": "pdf-editor-skill/1-pdf-lifecycle", "keywords": ["pdf editor", "edit pdf", "pdf info", "delete pdf"], "sdkGaps": [] },
     { "id": "pdf-sessions", "editor": "pdf", "path": "pdf-editor-skill/2-session-management", "keywords": ["pdf session"], "sdkGaps": ["no PDF document-sessions list in SDK 1.0.1"] }
+  ],
+  "scenarios": [
+    { "prompt": "merge a Writer template and email the PDF", "expectSkills": ["writer-merge"] },
+    { "prompt": "watermark a document as confidential", "expectSkills": ["writer-watermark"] },
+    { "prompt": "create a spreadsheet and embed it in an iframe", "expectSkills": ["sheet-lifecycle"], "expectPostMessage": "offer" },
+    { "prompt": "edit a presentation and control it from my host page", "expectSkills": ["show-lifecycle"], "expectPostMessage": "offer" },
+    { "prompt": "edit pdf and embed the pdf editor with postmessage", "expectSkills": ["pdf-lifecycle"], "expectPostMessage": "none" },
+    { "prompt": "sheet merge with a template", "expectSkills": ["sheet-merge"] }
   ]
 }

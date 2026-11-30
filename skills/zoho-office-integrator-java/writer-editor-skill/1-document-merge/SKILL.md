@@ -4,7 +4,7 @@ Server-side document generation: merge a Writer template with data to produce pe
 
 **Core capability:** template + data → merged document.
 
-Source of truth: the official [Merge API](https://www.zoho.com/officeintegrator/api/v1/merge-api.html) pages. This file is language-neutral; Java class names are in [java-mapping.md](java-mapping.md).
+Source of truth: the official [Merge API](https://www.zoho.com/officeintegrator/api/v1/merge-api.html) pages, including [Get Fields](https://www.zoho.com/officeintegrator/api/v1/get-list-of-fields-in-the-document.html). This file is language-neutral; Java class names are in [java-mapping.md](java-mapping.md).
 
 ## Operations covered
 

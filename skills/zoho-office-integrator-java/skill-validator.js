@@ -65,6 +65,32 @@ const errors = [...checkStructure(), ...checkLinks()];
 errors.forEach(e => console.error('ERROR:', e));
 console.log(`${registry.skills.length} skills, ${errors.length} problem(s)`);
 
+// postMessage exists for Writer, Sheet and Show only; PDF Editor has none.
+const POSTMESSAGE_WORDS = ['postmessage', 'host page', 'iframe', 'embed', 'xdc'];
+function postMessageBranch(prompt, matches) {
+  const p = prompt.toLowerCase();
+  if (!POSTMESSAGE_WORDS.some(w => p.includes(w))) return null;
+  // matches are ranked by keyword hits, so the first one decides the editor
+  if (matches.length && matches[0].editor === 'pdf') return 'none';
+  return 'offer';
+}
+
+const failures = [];
+for (const sc of registry.scenarios || []) {
+  const matches = route(sc.prompt);
+  const ids = matches.map(s => s.id);
+  for (const id of sc.expectSkills || []) {
+    if (!ids.includes(id)) failures.push(`scenario "${sc.prompt}" did not route to ${id}`);
+  }
+  const branch = postMessageBranch(sc.prompt, matches);
+  if ((sc.expectPostMessage || null) !== branch) {
+    failures.push(`scenario "${sc.prompt}" postMessage ${branch} (expected ${sc.expectPostMessage || null})`);
+  }
+}
+failures.forEach(e => console.error('SCENARIO:', e));
+console.log(`${(registry.scenarios || []).length} scenario(s), ${failures.length} failure(s)`);
+errors.push(...failures);
+
 const prompt = process.argv[2];
 if (prompt) {
   const matches = route(prompt);
@@ -73,5 +99,7 @@ if (prompt) {
     console.log(`- ${s.id}: ${s.path}`);
     s.sdkGaps.forEach(g => console.log(`    SDK gap: ${g}`));
   });
+  const branch = postMessageBranch(prompt, matches);
+  if (branch) console.log(`postMessage: ${branch}`);
 }
 process.exit(errors.length ? 1 : 0);

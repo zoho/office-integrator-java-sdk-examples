@@ -60,3 +60,5 @@ Operations the SDK lacks are generated from the skill as REST calls; see [SDK-GA
 - [Sheet skills](sheet-editor-skill/README.md): merge (no SDK support), lifecycle, preview/download/conversion, sessions.
 - [Show skills](show-editor-skill/README.md): lifecycle, preview/conversion, sessions.
 - [PDF Editor skills](pdf-editor-skill/README.md): lifecycle, sessions.
+
+The step-by-step flow (account, data center, setup, editor menu with official API pages, code, postMessage, verification) starts in [AGENTS.md](../../AGENTS.md); the menu is [flow/3-choose-editor-and-operation.md](flow/3-choose-editor-and-operation.md). Browser-side commands for Writer, Sheet and Show are in the separate [postMessage skill](../zoho-office-integrator-postmessage/SKILL.md); PDF Editor has none.

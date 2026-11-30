@@ -14,5 +14,6 @@ Use after the plan is confirmed.
 - Copy methods from another language's SDK or another editor.
 - Invent request fields, error codes or response fields the page does not list.
 - Put a key, token or session URL in code, logs or tests.
+- Claim the API does something it doesn't. If the request needs a step the API pages don't list (for example sending email or storing files), say that it belongs in the user's application code and keep it separate from the SDK call.
 
 Next: [5-postmessage.md](5-postmessage.md) for an embedded editor, otherwise [6-verify-and-limits.md](6-verify-and-limits.md).

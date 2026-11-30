@@ -348,7 +348,7 @@ This document shows a **sample interactive flow** for guiding developers through
 ║                                                                ║
 ║  🚀 Next Steps:                                               ║
 ║                                                                ║
-║  1. Read GETTING-STARTED.md                                  ║
+║  1. Follow the guided flow in AGENTS.md                      ║
 ║     → Choose which editor (Writer, Sheet, Show, PDF)         ║
 ║                                                                ║
 ║  2. Read README.md                                           ║
@@ -361,8 +361,7 @@ This document shows a **sample interactive flow** for guiding developers through
 ║     Use the examples as templates                            ║
 ║                                                                ║
 ║  📚 Documentation:                                            ║
-║     • SETUP.md → This setup process                          ║
-║     • GETTING-STARTED.md → Framework guide                  ║
+║     • flow/ → Guided steps (account to code)                 ║
 ║     • README.md → How to run examples                        ║
 ║     • AGENTS.md → Repository guidance                       ║
 ║     • skills/ → Detailed skill documentation                ║
@@ -374,7 +373,7 @@ This document shows a **sample interactive flow** for guiding developers through
 ║     • Rotate keys periodically                              ║
 ║                                                                ║
 ║  ❓ Need Help?                                                ║
-║     • Check troubleshooting in SETUP.md                     ║
+║     • Check references/sdk-workflows.md                     ║
 ║     • Review AGENTS.md for implementation guidance          ║
 ║     • Visit Zoho Office Integrator docs                     ║
 ║                                                                ║
@@ -452,7 +451,7 @@ $ ./setup-wizard.sh
     • OFFICE_INTEGRATOR_API_KEY_PROD (production)
     • OFFICE_INTEGRATOR_BASE_URL
     
-    Next: Read GETTING-STARTED.md
+    Next: continue the guided flow in AGENTS.md
 ```
 
 ---
@@ -479,5 +478,3 @@ $ ./setup-wizard.sh
 ✅ Users verify setup works before coding  
 
 ---
-
-**Should we add this flow reference to SETUP.md?** 🤔

@@ -2,7 +2,7 @@
 
 > To build something with Office Integrator, start with the guided flow in [AGENTS.md](../../../AGENTS.md). The guides below are supporting references.
 
-> **Scope note (2026-11-30):** `CODE-GENERATOR-PROMPT.md` was rewritten for Java and is self-contained. `ACCOUNT_SELECTION_FLOW.md` and `DEPENDENCY-MANAGEMENT-SKILL.md` are generic, were not rewritten, and `DEPENDENCY-MANAGEMENT-SKILL.md` reads `DEPENDENCY_VERSION_MATRIX*.md`, which is not in this repository; its Python, Node.js and C# examples are not verified here. `ACCOUNT_SELECTION_FLOW.md` references repository files such as `SETUP.md` and `GETTING-STARTED.md`; check endpoints against [sdk-workflows.md](../references/sdk-workflows.md) (SG and AE are unverified). For SDK operations use the [skill index](../SKILL.md).
+> **Scope note (2026-11-30):** `CODE-GENERATOR-PROMPT.md` was rewritten for Java and is self-contained. `ACCOUNT_SELECTION_FLOW.md` and `DEPENDENCY-MANAGEMENT-SKILL.md` are generic, were not rewritten, and `DEPENDENCY-MANAGEMENT-SKILL.md` reads `DEPENDENCY_VERSION_MATRIX*.md`, which is not in this repository; its Python, Node.js and C# examples are not verified here. Check `ACCOUNT_SELECTION_FLOW.md` endpoints against [sdk-workflows.md](../references/sdk-workflows.md) (SG and AE are unverified). For SDK operations use the [skill index](../SKILL.md).
 
 This folder contains essential guidance documents for Office Integrator SDK developers working with **Java**.
 
