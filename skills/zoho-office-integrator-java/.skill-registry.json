@@ -1,0 +1,27 @@
+{
+  "sdk": {
+    "language": "Java",
+    "artifact": "com.zoho.officeintegrator:office-integrator-sdk",
+    "verifiedVersion": "1.0.1",
+    "verification": "static (javap) and compile-only; not run against the live service"
+  },
+  "skills": [
+    { "id": "writer-merge", "editor": "writer", "path": "writer-editor-skill/1-document-merge", "keywords": ["merge", "mail merge", "template", "get fields", "offer letter", "invoice"], "sdkGaps": [] },
+    { "id": "writer-fillable", "editor": "writer", "path": "writer-editor-skill/2-fillable-documents", "keywords": ["fillable", "fillable link", "form", "submit"], "sdkGaps": ["no dedicated fillable edit/co-edit method"] },
+    { "id": "writer-comparison", "editor": "writer", "path": "writer-editor-skill/3-document-comparison", "keywords": ["compare", "comparison", "diff"], "sdkGaps": [] },
+    { "id": "writer-watermark", "editor": "writer", "path": "writer-editor-skill/4-watermarking", "keywords": ["watermark", "confidential", "draft"], "sdkGaps": [] },
+    { "id": "writer-preview", "editor": "writer", "path": "writer-editor-skill/5-document-preview", "keywords": ["preview", "read-only", "view document"], "sdkGaps": ["PreviewParameters has no lang setter"] },
+    { "id": "writer-conversion", "editor": "writer", "path": "writer-editor-skill/6-document-conversion", "keywords": ["convert", "conversion", "combine pdf", "export", "pdf"], "sdkGaps": [] },
+    { "id": "writer-lifecycle", "editor": "writer", "path": "writer-editor-skill/7-document-lifecycle", "keywords": ["create document", "edit document", "co-edit", "document details", "delete document"], "sdkGaps": [] },
+    { "id": "writer-sessions", "editor": "writer", "path": "writer-editor-skill/8-session-management", "keywords": ["session", "delete session", "document sessions"], "sdkGaps": [] },
+    { "id": "sheet-merge", "editor": "sheet", "path": "sheet-editor-skill/1-merge", "keywords": ["sheet merge", "sheet template", "spreadsheet merge"], "sdkGaps": ["no Sheet merge operations in SDK 1.0.1"] },
+    { "id": "sheet-lifecycle", "editor": "sheet", "path": "sheet-editor-skill/2-spreadsheet-lifecycle", "keywords": ["create spreadsheet", "edit spreadsheet", "co-edit spreadsheet", "delete spreadsheet", "json data"], "sdkGaps": ["SheetCallbackSettings has no savetype setter (Edit with JSON)"] },
+    { "id": "sheet-preview-download-conversion", "editor": "sheet", "path": "sheet-editor-skill/3-preview-download-conversion", "keywords": ["spreadsheet preview", "sheet download", "sheet conversion", "xlsx", "csv"], "sdkGaps": [] },
+    { "id": "sheet-sessions", "editor": "sheet", "path": "sheet-editor-skill/4-session-management", "keywords": ["sheet session"], "sdkGaps": [] },
+    { "id": "show-lifecycle", "editor": "show", "path": "show-editor-skill/1-presentation-lifecycle", "keywords": ["presentation", "create presentation", "edit presentation", "delete presentation"], "sdkGaps": [] },
+    { "id": "show-preview-conversion", "editor": "show", "path": "show-editor-skill/2-preview-and-conversion", "keywords": ["presentation preview", "show conversion", "pptx"], "sdkGaps": [] },
+    { "id": "show-sessions", "editor": "show", "path": "show-editor-skill/3-session-management", "keywords": ["show session"], "sdkGaps": [] },
+    { "id": "pdf-lifecycle", "editor": "pdf", "path": "pdf-editor-skill/1-pdf-lifecycle", "keywords": ["pdf editor", "edit pdf", "pdf info", "delete pdf"], "sdkGaps": [] },
+    { "id": "pdf-sessions", "editor": "pdf", "path": "pdf-editor-skill/2-session-management", "keywords": ["pdf session"], "sdkGaps": ["no PDF document-sessions list in SDK 1.0.1"] }
+  ]
+}
