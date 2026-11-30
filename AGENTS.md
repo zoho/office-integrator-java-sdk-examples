@@ -1,5 +1,18 @@
 # Repository guidance
 
+## Start here: guided flow
+
+When a user wants to build something with Office Integrator, follow these steps in order. Ask one question at a time and wait for each answer. The files are under `skills/zoho-office-integrator-java/flow/`.
+
+1. [Account and data center](skills/zoho-office-integrator-java/flow/1-account-datacenter.md): goal, account and API key, data center.
+2. [Credentials and setup](skills/zoho-office-integrator-java/flow/2-credentials-setup.md): environment variables, SDK dependency, initialization.
+3. [Choose editor and operation](skills/zoho-office-integrator-java/flow/3-choose-editor-and-operation.md): Writer, Sheet, Show or PDF Editor menu with official API pages, then clarify inputs and confirm the plan.
+4. [Generate code](skills/zoho-office-integrator-java/flow/4-generate-code.md): SDK-first, REST fallback only per `SDK-GAPS.md`.
+5. [postMessage](skills/zoho-office-integrator-java/flow/5-postmessage.md): optional browser control of embedded Writer, Sheet or Show. PDF Editor has none.
+6. [Verify and limits](skills/zoho-office-integrator-java/flow/6-verify-and-limits.md): state what is documented, compiled and unverified.
+
+The sections below are the repository rules that apply throughout.
+
 ## Project overview
 
 This repository contains Java examples for the Zoho Office Integrator SDK. The examples are under `src/main/java/com/zoho/officeintegrator/v1/examples/`, organized by product:
@@ -66,61 +79,20 @@ Some existing examples contain inline credential-like values for demonstration. 
 
 ## Skills Validation Framework
 
-This SDK includes a skills validation framework to help developers plan and validate their projects before implementation.
-
-### Purpose
-
-The validation framework helps you:
-- Validate your project idea against available skills
-- Automatically identify which skills your project needs
-- Check dependencies and compatibility with Java
-- Verify security requirements are met
-- Ensure test coverage expectations are defined
-
-### Quick Start
-
-Validate a project idea:
+The skill registry (`skills/zoho-office-integrator-java/.skill-registry.json`) maps a request to the per-operation skills. To check routing for a request:
 
 ```bash
-node skills/zoho-office-integrator-java/skill-validator.js "Create a document converter for Word to PDF"
+node skills/zoho-office-integrator-java/skill-validator.js "Merge a Writer template and email the PDF"
 ```
 
-Expected output:
-```json
-{
-  "valid": true,
-  "skills": ["document-convert"],
-  "language": "java",
-  "dependencies": ["zoho-officeintegrator-java (1.6.2+)"],
-  "issues": []
-}
-```
-
-### Key Files
-
-- **`.skill-registry.json`** — Central registry of 25 available skills with metadata, keywords, and dependencies
-- **`skill-validator.js`** — Command-line validator tool (Node.js, can also be used as a module)
-- **`references/SKILL-VALIDATION-FRAMEWORK.md`** — Complete validation theory, patterns, and architecture
-- **`references/SKILLS-IMPLEMENTATION-GUIDE.md`** — Integration options, testing examples, and troubleshooting
-- **`references/SKILLS-VALIDATION-SUMMARY.md`** — Quick reference guide (2-3 min read)
-
-### Validation Steps
-
-The validator runs an 8-step pipeline:
-
-1. **Language Detection** — Detects Java as your language
-2. **Skill Identification** — Extracts required skills from your prompt
-3. **Skill-Language Compatibility** — Verifies skills are supported in Java
-4. **Dependency Validation** — Checks required packages are available
-5. **Security Checks** — Verifies security requirements are met
-6. **Test Coverage** — Ensures minimum 80% test coverage is planned
-7. **SDK Version Check** — Validates against installed SDK version (1.6.2+)
-8. **Environment Validation** — Checks Java 11+ and Maven are available
-
-### For More Information
-
-See the [Java SDK skill](skills/zoho-office-integrator-java/SKILL.md) for detailed guidance on dependency setup, example workflows, and capability verification.
+It reports the matched skills and any routing problems. It does not call the service. See the [Java SDK skill](skills/zoho-office-integrator-java/SKILL.md) for the skill index.
 
 ## Related AI guidance
 
 For Office Integrator Java SDK dependency setup and example workflows, see the [Java SDK skill](skills/zoho-office-integrator-java/SKILL.md) and its [workflow reference](skills/zoho-office-integrator-java/references/sdk-workflows.md).
+
+Supporting guides (see the scope note in the [docs index](skills/zoho-office-integrator-java/docs/README.md) for their limits):
+
+- [Account selection flow](skills/zoho-office-integrator-java/docs/ACCOUNT_SELECTION_FLOW.md): choosing the account and data center. Check hosts against flow step 1; SG and AE are unconfirmed.
+- [Dependency management](skills/zoho-office-integrator-java/docs/DEPENDENCY-MANAGEMENT-SKILL.md): dependency upgrades and CVE fixes.
+- [Code generator prompt](skills/zoho-office-integrator-java/docs/CODE-GENERATOR-PROMPT.md): short Java prompt for a code generator.
