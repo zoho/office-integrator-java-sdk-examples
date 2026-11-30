@@ -34,6 +34,21 @@ There is no inline `setMergeData` on this class, although the REST page lists `m
 - The SDK also has `createFillableTemplateDocument(CreateDocumentParameters)`, relevant to the fillable-documents skill.
 - The success type of `createMailMergeTemplate` (likely `CreateDocumentResponse`, with `getDocumentUrl()`, `getSessionId()`, `getDocumentId()`) was not verified. Check before casting.
 
+## Merge to PDF, then email
+
+Office Integrator has no email operation. Merge to PDF with `mergeAndDownloadDocument` (`setOutputFormat("pdf")`), save the returned file, then hand it to your own mail code. Initialise the SDK as in [SDK-SETUP.md](../../SDK-SETUP.md); its quick start already shows the merge and save. Compile-checked in [MergeAndEmailCheck.java](../../compile-check/MergeAndEmailCheck.java); not run live. The mail sender is a placeholder interface, not an SDK type.
+
+```java
+FileBodyWrapper body = (FileBodyWrapper) response.getObject();
+File pdf = new File(System.getProperty("java.io.tmpdir"), body.getFile().getName());
+try (InputStream in = body.getFile().getStream(); OutputStream out = new FileOutputStream(pdf)) {
+    IOUtils.copy(in, out);
+}
+mailer.send(recipient, "Your document", pdf); // your application's mail code
+```
+
+For many records, use Merge and Deliver via Webhook and send each email from the webhook handler. Merged files can contain personal data; do not log their content, and delete temporary files after sending.
+
 ## Initialisation
 
 Initialise once at start-up with `Logger`, `Auth` (parameter `apikey`, `Authentication.TokenFlow`), `DataCenter.Production(<endpoint>)` and `Initializer.Builder`. See [SDK-SETUP.md](../../SDK-SETUP.md).
